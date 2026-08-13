@@ -1,0 +1,569 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+/* =====================================================
+   PROFILE PAGE
+===================================================== */
+
+.profile-page {
+    min-height: 100vh;
+
+    padding: 110px 20px 80px;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(245, 158, 11, 0.12),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            rgba(15, 23, 42, 0.06),
+            transparent 30%
+        ),
+        #f8fafc;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.profile-header {
+    text-align: center;
+
+    margin-bottom: 40px;
+}
+
+
+.profile-icon {
+    width: 82px;
+    height: 82px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f59e0b;
+
+    border-radius: 22px;
+
+    font-size: 38px;
+
+    box-shadow:
+        0 12px 25px rgba(245, 158, 11, 0.22);
+
+    transition: 0.3s ease;
+}
+
+
+.profile-icon:hover {
+    transform: translateY(-4px) rotate(-3deg);
+}
+
+
+.profile-header h1 {
+    color: #0f172a;
+
+    font-size: clamp(32px, 5vw, 42px);
+
+    font-weight: 800;
+
+    letter-spacing: -1px;
+
+    margin-bottom: 9px;
+}
+
+
+.profile-header p {
+    color: #64748b;
+
+    font-size: 16px;
+
+    margin: 0;
+}
+
+
+/* =====================================================
+   PROFILE CARD
+===================================================== */
+
+.profile-card {
+    max-width: 720px;
+
+    margin: auto;
+
+    background: white;
+
+    border: 1px solid #eef2f7;
+
+    border-radius: 22px;
+
+    padding: 35px;
+
+    box-shadow:
+        0 12px 35px rgba(15, 23, 42, 0.09);
+}
+
+
+/* =====================================================
+   PROFILE NAME
+===================================================== */
+
+.profile-name {
+    text-align: center;
+
+    padding-bottom: 25px;
+
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+
+.profile-name h2 {
+    color: #0f172a;
+
+    font-size: 26px;
+
+    font-weight: 800;
+
+    margin-bottom: 6px;
+}
+
+
+.profile-name span {
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   ACCOUNT BADGE
+===================================================== */
+
+.account-badge {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    margin-top: 12px;
+
+    padding: 6px 11px;
+
+    border-radius: 20px;
+
+    background: #ecfdf5;
+
+    color: #15803d;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   PROFILE INFORMATION
+===================================================== */
+
+.profile-info {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 14px;
+}
+
+
+.info-item {
+    background: #f8fafc;
+
+    padding: 17px;
+
+    border-radius: 13px;
+
+    border: 1px solid #eef2f7;
+
+    transition: 0.25s ease;
+}
+
+
+.info-item:hover {
+    background: #fffaf0;
+
+    border-color: #fed7aa;
+
+    transform: translateY(-2px);
+}
+
+
+.info-item.full-width {
+    grid-column: 1 / -1;
+}
+
+
+.info-label {
+    display: block;
+
+    color: #94a3b8;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.4px;
+
+    margin-bottom: 6px;
+}
+
+
+.info-value {
+    display: block;
+
+    color: #334155;
+
+    font-size: 15px;
+
+    font-weight: 650;
+
+    line-height: 1.5;
+
+    word-break: break-word;
+}
+
+
+/* =====================================================
+   ACTIONS
+===================================================== */
+
+.profile-actions {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 28px;
+
+    padding-top: 24px;
+
+    border-top: 1px solid #e2e8f0;
+}
+
+
+.home-button,
+.logout-button {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 11px 20px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 750;
+
+    transition: all 0.25s ease;
+}
+
+
+/* Home */
+
+.home-button {
+    background: #0f172a;
+
+    color: white;
+}
+
+
+.home-button:hover {
+    background: #1e293b;
+
+    color: white;
+
+    transform: translateY(-2px);
+}
+
+
+/* Logout */
+
+.logout-button {
+    background: #fee2e2;
+
+    color: #dc2626;
+}
+
+
+.logout-button:hover {
+    background: #ef4444;
+
+    color: white;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(239, 68, 68, 0.18);
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 576px) {
+
+    .profile-page {
+        padding: 90px 15px 60px;
+    }
+
+
+    .profile-header {
+        margin-bottom: 30px;
+    }
+
+
+    .profile-header h1 {
+        font-size: 31px;
+    }
+
+
+    .profile-header p {
+        font-size: 14px;
+    }
+
+
+    .profile-card {
+        padding: 25px 20px;
+
+        border-radius: 18px;
+    }
+
+
+    .profile-info {
+        grid-template-columns: 1fr;
+    }
+
+
+    .info-item.full-width {
+        grid-column: auto;
+    }
+
+
+    .profile-actions {
+        flex-direction: column;
+    }
+
+
+    .home-button,
+    .logout-button {
+        width: 100%;
+    }
+
+}
+
+</style>
+
+
+<div class="profile-page">
+
+    <div class="container">
+
+
+        <!-- =================================================
+             HEADER
+        ================================================== -->
+
+        <div class="profile-header">
+
+            <div class="profile-icon">
+                👤
+            </div>
+
+
+            <h1>
+                Your Profile
+            </h1>
+
+
+            <p>
+                View your EAThurry account information.
+            </p>
+
+        </div>
+
+
+        {% for i in data %}
+
+
+        <!-- =================================================
+             PROFILE CARD
+        ================================================== -->
+
+        <div class="profile-card">
+
+
+            <!-- User Name -->
+
+            <div class="profile-name">
+
+                <h2>
+
+                    {{ i.first_name }} {{ i.last_name }}
+
+                </h2>
+
+
+                <span>
+                    @{{ i.username }}
+                </span>
+
+
+                <div class="account-badge">
+
+                    ● Account Active
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 USER INFORMATION
+            ================================================== -->
+
+            <div class="profile-info">
+
+
+                <!-- Username -->
+
+                <div class="info-item">
+
+                    <span class="info-label">
+                        Username
+                    </span>
+
+                    <span class="info-value">
+                        {{ i.username }}
+                    </span>
+
+                </div>
+
+
+                <!-- Phone -->
+
+                <div class="info-item">
+
+                    <span class="info-label">
+                        Phone Number
+                    </span>
+
+                    <span class="info-value">
+                        {{ i.phone_no }}
+                    </span>
+
+                </div>
+
+
+                <!-- First Name -->
+
+                <div class="info-item">
+
+                    <span class="info-label">
+                        First Name
+                    </span>
+
+                    <span class="info-value">
+                        {{ i.first_name }}
+                    </span>
+
+                </div>
+
+
+                <!-- Last Name -->
+
+                <div class="info-item">
+
+                    <span class="info-label">
+                        Last Name
+                    </span>
+
+                    <span class="info-value">
+                        {{ i.last_name }}
+                    </span>
+
+                </div>
+
+
+                <!-- Address -->
+
+                <div class="info-item full-width">
+
+                    <span class="info-label">
+                        Address
+                    </span>
+
+                    <span class="info-value">
+                        {{ i.address }}
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 ACTIONS
+            ================================================== -->
+
+            <div class="profile-actions">
+
+
+                <a
+                    href="{% url 'home' %}"
+                    class="home-button"
+                >
+                    🏠 Back to Home
+                </a>
+
+
+                <a
+                    href="{% url 'accounts:logout' %}"
+                    class="logout-button"
+                >
+                    🚪 Logout
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+</div>
+
+
+{% endblock %}

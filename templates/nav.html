@@ -1,0 +1,501 @@
+<nav class="navbar navbar-expand-lg fixed-top custom-navbar">
+
+    <div class="container">
+
+        <!-- Brand -->
+        <a class="navbar-brand" href="{% url 'home' %}">
+            <span class="brand-mark">🍴</span>
+
+            <span class="brand-text">
+                EAT<span>hurry</span>
+            </span>
+        </a>
+
+
+        <!-- Mobile menu button -->
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <!-- Navigation -->
+        <div class="collapse navbar-collapse"
+             id="navbarSupportedContent">
+
+            <ul class="navbar-nav mx-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'home' %}">
+                        Home
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{% url 'hotels:hotel_list' %}">
+                        Restaurants
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{% url 'home' %}#contactus">
+                        Contact
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{% url 'cart:viewcart' %}">
+                        <span class="nav-icon">🛒</span>
+                        Cart
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{% url 'orders:myorders' %}">
+                        <span class="nav-icon">📦</span>
+                        Orders
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{% url 'accounts:profile' %}">
+                        <span class="nav-icon">👤</span>
+                        Profile
+                    </a>
+                </li>
+
+            </ul>
+
+
+            <!-- Account buttons -->
+            <div class="account-buttons">
+
+                <a href="{% url 'accounts:login' %}"
+                   class="login-btn">
+                    Login
+                </a>
+
+                <a href="{% url 'accounts:register' %}"
+                   class="register-btn">
+                    Get Started
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<style>
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+.custom-navbar {
+
+    background: rgba(15, 23, 42, 0.97);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    padding: 13px 0;
+
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+
+    box-shadow:
+        0 5px 25px rgba(0,0,0,0.18);
+
+    z-index: 1000;
+}
+
+
+/* =====================================================
+   BRAND
+===================================================== */
+
+.custom-navbar .navbar-brand {
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    text-decoration: none;
+
+    color: white !important;
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    letter-spacing: -0.5px;
+
+    transition: 0.3s ease;
+}
+
+
+.brand-mark {
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f59e0b;
+
+    border-radius: 11px;
+
+    font-size: 20px;
+
+    box-shadow:
+        0 5px 15px rgba(245,158,11,0.25);
+
+    transition: 0.3s ease;
+}
+
+
+.brand-text span {
+
+    color: #f59e0b;
+
+}
+
+
+.custom-navbar .navbar-brand:hover {
+
+    transform: translateY(-1px);
+
+}
+
+
+.custom-navbar .navbar-brand:hover .brand-mark {
+
+    transform: rotate(-5deg) scale(1.05);
+
+}
+
+
+/* =====================================================
+   NAV LINKS
+===================================================== */
+
+.custom-navbar .nav-link {
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    color: #cbd5e1 !important;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    padding: 9px 13px !important;
+
+    margin: 0 2px;
+
+    border-radius: 9px;
+
+    transition: all 0.25s ease;
+}
+
+
+.custom-navbar .nav-link:hover {
+
+    color: white !important;
+
+    background: rgba(255,255,255,0.07);
+
+    transform: translateY(-1px);
+
+}
+
+
+/* Orange active/hover line */
+
+.custom-navbar .nav-link::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 3px;
+
+    width: 0;
+    height: 2px;
+
+    background: #f59e0b;
+
+    border-radius: 10px;
+
+    transform: translateX(-50%);
+
+    transition: width 0.25s ease;
+}
+
+
+.custom-navbar .nav-link:hover::after {
+
+    width: 20px;
+
+}
+
+
+.nav-icon {
+
+    font-size: 15px;
+
+}
+
+
+/* =====================================================
+   ACCOUNT BUTTONS
+===================================================== */
+
+.account-buttons {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-left: 15px;
+}
+
+
+/* Login */
+
+.login-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: #f8fafc;
+
+    border: 1px solid rgba(255,255,255,0.25);
+
+    padding: 8px 17px;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: 0.25s ease;
+}
+
+
+.login-btn:hover {
+
+    color: #0f172a;
+
+    background: white;
+
+    border-color: white;
+
+    transform: translateY(-1px);
+
+}
+
+
+/* Register */
+
+.register-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: #111827;
+
+    background: #f59e0b;
+
+    border: 1px solid #f59e0b;
+
+    padding: 8px 18px;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: 0.25s ease;
+}
+
+
+.register-btn:hover {
+
+    color: #111827;
+
+    background: #fbbf24;
+
+    border-color: #fbbf24;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 6px 18px rgba(245,158,11,0.25);
+
+}
+
+
+/* =====================================================
+   MOBILE NAVBAR
+===================================================== */
+
+.navbar-toggler {
+
+    border: 1px solid rgba(255,255,255,0.25);
+
+    padding: 7px 9px;
+
+}
+
+
+.navbar-toggler:focus {
+
+    box-shadow:
+        0 0 0 3px rgba(245,158,11,0.2);
+
+}
+
+
+.navbar-toggler-icon {
+
+    filter: brightness(0) invert(1);
+
+}
+
+
+@media (max-width: 991px) {
+
+    .custom-navbar {
+
+        padding: 11px 0;
+
+    }
+
+
+    .navbar-collapse {
+
+        margin-top: 15px;
+
+        padding: 12px;
+
+        background: rgba(15,23,42,0.98);
+
+        border-radius: 14px;
+
+    }
+
+
+    .navbar-nav {
+
+        margin-top: 0;
+
+        align-items: stretch !important;
+
+    }
+
+
+    .custom-navbar .nav-link {
+
+        margin: 3px 0;
+
+        padding: 11px 13px !important;
+
+    }
+
+
+    .custom-navbar .nav-link::after {
+
+        display: none;
+
+    }
+
+
+    .account-buttons {
+
+        margin: 12px 0 2px;
+
+        padding-top: 12px;
+
+        border-top: 1px solid rgba(255,255,255,0.08);
+
+        margin-left: 0;
+
+    }
+
+
+    .login-btn,
+    .register-btn {
+
+        flex: 1;
+
+        text-align: center;
+
+    }
+
+}
+
+
+/* Small phones */
+
+@media (max-width: 400px) {
+
+    .custom-navbar .navbar-brand {
+
+        font-size: 21px;
+
+    }
+
+
+    .brand-mark {
+
+        width: 34px;
+        height: 34px;
+
+        font-size: 18px;
+
+    }
+
+}
+
+</style>

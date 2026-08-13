@@ -1,0 +1,596 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+/* =====================================================
+   PAGE
+===================================================== */
+
+.order-page {
+    min-height: 100vh;
+
+    padding: 110px 20px 80px;
+
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(245, 158, 11, 0.08),
+            transparent 30%
+        ),
+        #f8fafc;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.order-title {
+    text-align: center;
+
+    margin-bottom: 40px;
+}
+
+
+.order-badge {
+    display: inline-block;
+
+    background: #fff7ed;
+
+    color: #ea580c;
+
+    padding: 7px 14px;
+
+    border-radius: 30px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    margin-bottom: 14px;
+}
+
+
+.order-title h1 {
+    color: #0f172a;
+
+    font-size: clamp(32px, 5vw, 44px);
+
+    font-weight: 800;
+
+    letter-spacing: -1px;
+
+    margin-bottom: 10px;
+}
+
+
+.order-title p {
+    color: #64748b;
+
+    font-size: 16px;
+
+    margin: 0;
+}
+
+
+/* =====================================================
+   MAIN CARD
+===================================================== */
+
+.order-card {
+    max-width: 900px;
+
+    margin: auto;
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 20px;
+
+    border: 1px solid #eef2f7;
+
+    box-shadow:
+        0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+
+/* =====================================================
+   ORDER INFORMATION
+===================================================== */
+
+.order-info {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 15px;
+
+    padding-bottom: 25px;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+
+.info-box {
+    background: #f8fafc;
+
+    padding: 17px 18px;
+
+    border-radius: 12px;
+
+    border: 1px solid #eef2f7;
+}
+
+
+.info-box small {
+    display: block;
+
+    color: #64748b;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    margin-bottom: 6px;
+}
+
+
+.info-box strong {
+    color: #0f172a;
+
+    font-size: 16px;
+
+    font-weight: 800;
+}
+
+
+.status {
+    color: #ea580c !important;
+}
+
+
+/* =====================================================
+   ITEMS TITLE
+===================================================== */
+
+.items-title {
+    margin-top: 28px;
+
+    margin-bottom: 15px;
+
+    color: #0f172a;
+
+    font-size: 18px;
+
+    font-weight: 800;
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.order-table-wrapper {
+    overflow: hidden;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 12px;
+}
+
+
+.order-table {
+    margin-bottom: 0;
+}
+
+
+.order-table thead {
+    background: #0f172a;
+
+    color: white;
+}
+
+
+.order-table th {
+    padding: 14px 16px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    border: none;
+}
+
+
+.order-table td {
+    padding: 15px 16px;
+
+    vertical-align: middle;
+
+    color: #475569;
+
+    border-color: #f1f5f9;
+}
+
+
+.order-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+
+.order-table tbody tr:hover {
+    background: #fffbeb;
+}
+
+
+.item-name {
+    color: #0f172a;
+
+    font-weight: 700;
+}
+
+
+.quantity-badge {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 34px;
+
+    padding: 5px 9px;
+
+    border-radius: 8px;
+
+    background: #f1f5f9;
+
+    color: #334155;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+
+.price {
+    color: #ea580c;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   BACK BUTTON
+===================================================== */
+
+.order-actions {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-top: 25px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #f1f5f9;
+}
+
+
+.back-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    background: #f59e0b;
+
+    color: #111827;
+
+    padding: 11px 19px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 750;
+
+    transition: all 0.25s ease;
+}
+
+
+.back-btn:hover {
+    background: #fbbf24;
+
+    color: #111827;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 18px rgba(245, 158, 11, 0.2);
+}
+
+
+/* =====================================================
+   EMPTY ITEMS
+===================================================== */
+
+.empty-items {
+    padding: 35px;
+
+    text-align: center;
+
+    color: #64748b;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .order-page {
+        padding: 90px 15px 60px;
+    }
+
+
+    .order-card {
+        padding: 20px;
+
+        border-radius: 17px;
+    }
+
+
+    .order-info {
+        grid-template-columns: 1fr;
+    }
+
+
+    .order-title {
+        margin-bottom: 30px;
+    }
+
+
+    .order-title h1 {
+        font-size: 32px;
+    }
+
+
+    .order-title p {
+        font-size: 14px;
+    }
+
+
+    .order-actions {
+        justify-content: stretch;
+    }
+
+
+    .back-btn {
+        width: 100%;
+
+        justify-content: center;
+    }
+
+}
+
+</style>
+
+
+<div class="order-page">
+
+    <div class="container">
+
+
+        <!-- =================================================
+             HEADER
+        ================================================== -->
+
+        <div class="order-title">
+
+            <div class="order-badge">
+                📦 EAThurry Order
+            </div>
+
+
+            <h1>
+                Order Details
+            </h1>
+
+
+            <p>
+                Here's everything you need to know about your order.
+            </p>
+
+        </div>
+
+
+        <!-- =================================================
+             ORDER CARD
+        ================================================== -->
+
+        <div class="order-card">
+
+
+            <!-- Order Information -->
+
+            <div class="order-info">
+
+
+                <div class="info-box">
+
+                    <small>
+                        Order ID
+                    </small>
+
+                    <strong>
+                        #{{ order.id }}
+                    </strong>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <small>
+                        Status
+                    </small>
+
+                    <strong class="status">
+
+                        ● {{ order.status }}
+
+                    </strong>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <small>
+                        Total Price
+                    </small>
+
+                    <strong>
+                        ₹{{ order.total_price }}
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- Ordered Items -->
+
+            <h4 class="items-title">
+                🍴 Ordered Items
+            </h4>
+
+
+            <div class="order-table-wrapper">
+
+                <div class="table-responsive">
+
+                    <table class="table order-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Item
+                                </th>
+
+                                <th>
+                                    Quantity
+                                </th>
+
+                                <th>
+                                    Price Each
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+
+                            {% for item in order.orderitem_set.all %}
+
+                            <tr>
+
+                                <td>
+
+                                    <span class="item-name">
+                                        {{ item.product.item_name }}
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    <span class="quantity-badge">
+                                        {{ item.quantity }}
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    <span class="price">
+                                        ₹{{ item.product.item_price }}
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+
+                            {% empty %}
+
+                            <tr>
+
+                                <td
+                                    colspan="3"
+                                    class="empty-items"
+                                >
+
+                                    No items found in this order.
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- Actions -->
+
+            <div class="order-actions">
+
+                <a
+                    href="{% url 'orders:myorders' %}"
+                    class="back-btn"
+                >
+
+                    ← Back to My Orders
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

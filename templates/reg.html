@@ -1,0 +1,496 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+/* =====================================================
+   REGISTER PAGE
+===================================================== */
+
+.register-page {
+    min-height: 100vh;
+
+    padding: 120px 20px 70px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(245, 158, 11, 0.14),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            rgba(234, 88, 12, 0.10),
+            transparent 32%
+        ),
+        #f8fafc;
+}
+
+
+/* =====================================================
+   CARD
+===================================================== */
+
+.register-card {
+    width: 100%;
+
+    max-width: 650px;
+
+    background: #ffffff;
+
+    padding: 42px;
+
+    border-radius: 24px;
+
+    border: 1px solid #eef2f7;
+
+    box-shadow:
+        0 20px 60px rgba(15, 23, 42, 0.12);
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.register-logo {
+    width: 72px;
+
+    height: 72px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #f59e0b;
+
+    border-radius: 20px;
+
+    font-size: 32px;
+
+    box-shadow:
+        0 12px 25px rgba(245, 158, 11, 0.22);
+
+    transition: 0.3s ease;
+}
+
+
+.register-logo:hover {
+    transform: translateY(-3px) rotate(-3deg);
+}
+
+
+/* =====================================================
+   HEADING
+===================================================== */
+
+.register-title {
+    text-align: center;
+
+    color: #0f172a;
+
+    font-size: 32px;
+
+    font-weight: 800;
+
+    letter-spacing: -0.5px;
+
+    margin-bottom: 8px;
+}
+
+
+.register-subtitle {
+    text-align: center;
+
+    color: #64748b;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+    margin-bottom: 30px;
+}
+
+
+/* =====================================================
+   MESSAGES
+===================================================== */
+
+.register-card .alert {
+    border: none;
+
+    border-radius: 11px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    margin-bottom: 22px;
+}
+
+
+/* =====================================================
+   DJANGO FORM
+===================================================== */
+
+.register-form p {
+    margin-bottom: 18px;
+}
+
+
+/* Labels */
+
+.register-form label {
+    display: block;
+
+    color: #334155;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    margin-bottom: 7px;
+}
+
+
+/* Inputs */
+
+.register-form input,
+.register-form select,
+.register-form textarea {
+    width: 100%;
+
+    min-height: 48px;
+
+    padding: 10px 14px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 11px;
+
+    background: #ffffff;
+
+    color: #0f172a;
+
+    font-size: 15px;
+
+    outline: none;
+
+    transition: all 0.25s ease;
+}
+
+
+.register-form textarea {
+    min-height: 100px;
+
+    resize: vertical;
+}
+
+
+/* Input hover */
+
+.register-form input:hover,
+.register-form select:hover,
+.register-form textarea:hover {
+    border-color: #94a3b8;
+}
+
+
+/* Input focus */
+
+.register-form input:focus,
+.register-form select:focus,
+.register-form textarea:focus {
+    border-color: #f59e0b;
+
+    box-shadow:
+        0 0 0 4px rgba(245, 158, 11, 0.12);
+
+    outline: none;
+}
+
+
+/* Placeholder */
+
+.register-form input::placeholder,
+.register-form textarea::placeholder {
+    color: #94a3b8;
+}
+
+
+/* =====================================================
+   DJANGO ERRORS
+===================================================== */
+
+.register-form .errorlist {
+    color: #dc2626;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    padding-left: 20px;
+
+    margin-top: 6px;
+
+    margin-bottom: 5px;
+}
+
+
+/* Help text */
+
+.register-form .helptext {
+    display: block;
+
+    color: #94a3b8;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    margin-top: 6px;
+}
+
+
+/* Password help */
+
+.register-form .helptext ul {
+    color: #64748b;
+
+    font-size: 12px;
+
+    padding-left: 18px;
+}
+
+
+/* =====================================================
+   SUBMIT BUTTON
+===================================================== */
+
+.register-button {
+    width: 100%;
+
+    height: 50px;
+
+    margin-top: 5px;
+
+    border: none;
+
+    border-radius: 11px;
+
+    background: #f59e0b;
+
+    color: #111827;
+
+    font-size: 15px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+
+.register-button:hover {
+    background: #fbbf24;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 25px rgba(245, 158, 11, 0.22);
+}
+
+
+.register-button:active {
+    transform: translateY(0);
+}
+
+
+/* =====================================================
+   LOGIN LINK
+===================================================== */
+
+.login-text {
+    text-align: center;
+
+    margin-top: 25px;
+
+    margin-bottom: 0;
+
+    padding-top: 22px;
+
+    border-top: 1px solid #e2e8f0;
+
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+
+.login-text a {
+    color: #ea580c;
+
+    font-weight: 750;
+
+    text-decoration: none;
+
+    margin-left: 4px;
+}
+
+
+.login-text a:hover {
+    color: #c2410c;
+
+    text-decoration: underline;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 576px) {
+
+    .register-page {
+        padding: 100px 15px 50px;
+    }
+
+
+    .register-card {
+        padding: 30px 22px;
+
+        border-radius: 20px;
+    }
+
+
+    .register-logo {
+        width: 64px;
+
+        height: 64px;
+
+        font-size: 28px;
+    }
+
+
+    .register-title {
+        font-size: 27px;
+    }
+
+
+    .register-subtitle {
+        font-size: 14px;
+    }
+
+}
+
+</style>
+
+
+<div class="register-page">
+
+    <div class="register-card">
+
+
+        <!-- =================================================
+             LOGO
+        ================================================== -->
+
+        <div class="register-logo">
+            🍴
+        </div>
+
+
+        <!-- =================================================
+             HEADING
+        ================================================== -->
+
+        <h1 class="register-title">
+            Join EAThurry
+        </h1>
+
+
+        <p class="register-subtitle">
+            Create your account and start ordering delicious food.
+        </p>
+
+
+        <!-- =================================================
+             MESSAGES
+        ================================================== -->
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div
+                    class="alert alert-warning"
+                    role="alert"
+                >
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <!-- =================================================
+             REGISTRATION FORM
+        ================================================== -->
+
+        <form
+            method="post"
+            action=""
+            class="register-form"
+        >
+
+            {% csrf_token %}
+
+
+            {{ form.as_p }}
+
+
+            <!-- Submit -->
+
+            <button
+                type="submit"
+                class="register-button"
+            >
+                Create My Account
+            </button>
+
+        </form>
+
+
+        <!-- =================================================
+             LOGIN
+        ================================================== -->
+
+        <p class="login-text">
+
+            Already have an account?
+
+            <a href="{% url 'accounts:login' %}">
+                Login here
+            </a>
+
+        </p>
+
+
+    </div>
+
+</div>
+
+{% endblock %}
