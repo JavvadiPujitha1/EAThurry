@@ -42,7 +42,7 @@ EAThurry/
 ├── templates/
 ├── manage.py
 └── db.sqlite3
-````
+```
 
 ## 🚀 How to Run
 
